@@ -81,7 +81,7 @@ p{text-wrap:pretty}
 .vrh a.tel svg{width:18px;height:18px}
 .vrh a.tel:hover{text-decoration:underline;text-underline-offset:4px}
 .fasada-telo{flex:1;display:grid;align-content:center;gap:clamp(28px,5vh,56px);padding:clamp(24px,6vh,72px) 0 clamp(40px,8vh,96px)}
-.natpis{font-family:Znak,"Brush Script MT",cursive;font-weight:400;font-size:clamp(60px,12.4vw,176px);line-height:1;letter-spacing:0;color:#FFFBF2;
+.natpis{font-family:Znak,"Brush Script MT",cursive;font-weight:400;font-size:clamp(64px,15vw,176px);line-height:1;letter-spacing:0;color:#FFFBF2;
   text-shadow:0 0 2px #fff,0 0 12px var(--sjaj),0 0 38px rgba(255,214,150,.38),0 0 90px rgba(255,200,120,.22);
   margin-left:-.04em;padding-bottom:.06em}
 .natpis span{display:inline-block}
@@ -100,6 +100,8 @@ p{text-wrap:pretty}
 @media (max-width:860px){
   .dole{grid-template-columns:1fr}
   .akcije{min-width:0}
+  .fasada{--panel:96px;min-height:auto}
+  .fasada-telo{padding:clamp(40px,9vh,88px) 0 48px}
   .vrh .ime span{display:none}
 }
 
@@ -174,6 +176,7 @@ p{text-wrap:pretty}
 .traka-dole{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(22,24,26,.96);border-top:1px solid #3A3E42}
 .traka-dole .btn{min-height:52px;padding:0 12px;font-size:17px}
 @media (min-width:900px){.traka-dole{display:none}}
+@media (max-width:899px){.akcije .btn{display:none}}
 </style>
 </head>
 <body>
@@ -295,7 +298,7 @@ p{text-wrap:pretty}
         </div>
       </div>
       <div class="mapa">
-        <iframe title="Mapa: Auto Centar Tadić, Braće Nenadović, Ub" src="https://maps.google.com/maps?q=44.4512353,20.0687569&amp;z=16&amp;hl=sr&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe title="Mapa: Auto Centar Tadić, Braće Nenadović, Ub" src="https://maps.google.com/maps?q=44.4512353,20.0687569&amp;z=16&amp;hl=sr-Latn&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
   </section>
