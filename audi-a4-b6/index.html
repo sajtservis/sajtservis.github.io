@@ -24,6 +24,7 @@ p{margin:10px 0 0;max-width:64ch}a{color:inherit;text-underline-offset:3px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 22px}
 button{font:600 15px Archivo,Arial,sans-serif;min-height:44px;padding:0 16px;border:1px solid currentColor;background:none;color:inherit;border-radius:3px;cursor:pointer}
 button:hover{background:#111214;color:#fff}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){#stage{margin-inline:calc(-1*max(5vw,16px));height:74vw}.btns{padding-top:10px}}
 .pairs{display:grid;gap:40px;margin-top:24px}
 .cmp{position:relative;overflow:hidden;background:#222}.cmp img{display:block;width:100%;height:100%;object-fit:cover}
 .cmp .a{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
@@ -76,14 +77,14 @@ const msg=document.getElementById('msg'),st=document.getElementById('stage');
 try{
 self.createImageBitmap=undefined;
 const T=await import('three'),{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js'),{RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
-const res=await fetch('audi.glb');if(!res.ok)throw Error('model '+res.status);
+const res=await fetch('audi.glb?v=2');if(!res.ok)throw Error('model '+res.status);
 const rd=res.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;msg.textContent='Učitavam 3D model… '+(n/1e6).toFixed(1)+' MB'}
 const buf=await new Blob(ch).arrayBuffer(),g=await new GLTFLoader().parseAsync(buf,'');
-const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;st.prepend(R.domElement);
-const s=new T.Scene();s.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
-const L=new T.DirectionalLight(0xffffff,.5);L.position.set(3,6,4);s.add(L);
+const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,3));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.35;st.prepend(R.domElement);
+const s=new T.Scene();s.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.12).texture;s.environmentIntensity=.42;s.environmentRotation.y=Math.PI/2;
+const L=new T.DirectionalLight(0xffffff,.35);L.position.set(3,6,4);s.add(L);
 const m=g.scene,b=new T.Box3().setFromObject(m),c=b.getCenter(new T.Vector3()),z=b.getSize(new T.Vector3()),k=4/Math.max(z.x,z.z);
-m.scale.setScalar(k);m.position.set(-c.x*k,-b.min.y*k,-c.z*k);s.add(m);m.traverse(e=>{const a=e.material;if(a){a.envMapIntensity=.6;a.metalness=.9;a.normalScale?.set(.5,.5)}});
+m.scale.setScalar(k);m.position.set(-c.x*k,-b.min.y*k,-c.z*k);s.add(m);m.traverse(e=>{const a=e.material;if(a){a.metalness=.6;a.normalScale?.set(.5,.5);for(const t of[a.map,a.normalMap,a.roughnessMap])if(t){t.anisotropy=R.capabilities.getMaxAnisotropy();t.needsUpdate=true}}});
 const cv=document.createElement('canvas');cv.width=cv.height=256;const x=cv.getContext('2d'),q=x.createRadialGradient(128,128,20,128,128,128);q.addColorStop(0,'rgba(0,0,0,.6)');q.addColorStop(.6,'rgba(0,0,0,.35)');q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.fillRect(0,0,256,256);
 const sh=new T.Mesh(new T.PlaneGeometry(z.x*k*1.25,z.z*k*1.25),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-.005;s.add(sh);
 const cam=new T.PerspectiveCamera(30,1,.1,60),o=new OrbitControls(cam,R.domElement);o.target.set(0,z.y*k*.45,0);o.enablePan=false;o.enableZoom=false;o.minPolarAngle=.7;o.maxPolarAngle=1.52;R.domElement.style.touchAction='pan-y';
@@ -92,7 +93,7 @@ const view=a=>{const w=FRONT+a;cam.position.set(Math.sin(w)*d,1.6*d/8+.3,Math.co
 const zoom=f=>{const v=cam.position.clone().sub(o.target),l=T.MathUtils.clamp(v.length()*f,3.6,12);cam.position.copy(o.target).add(v.setLength(l));o.update();draw()};
 o.addEventListener('change',draw);
 const size=()=>{const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()};
-size();d=cam.aspect<1.35?7.4:cam.aspect<1.7?6:5;view(.65);const ro=new ResizeObserver(size);ro.observe(st);
+size();d=cam.aspect<1.35?6.2:cam.aspect<1.7?5.5:5;view(.65);const ro=new ResizeObserver(size);ro.observe(st);
 const on=(i,f)=>document.getElementById(i).onclick=f;on('vf',()=>view(.65));on('vs',()=>view(Math.PI/2));on('vr',()=>view(Math.PI-.65));on('zi',()=>zoom(.85));on('zo',()=>zoom(1.18));
 msg.remove();window.ok=1;
 }catch(e){console.error(e);msg.textContent='3D model ne može da se prikaže ovde. Slike ispod pokazuju isti izgled.'}
