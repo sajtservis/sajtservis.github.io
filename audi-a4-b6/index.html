@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="sr-Latn"><head><meta charset="utf-8"><title>Audi A4 B6 bild</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="3D prikaz crnog Audija A4 B6 posle bilda, slike pre i posle i spisak delova.">
+<meta property="og:title" content="Audi A4 B6, bild do 2.500 €">
+<meta property="og:description" content="Okreni auto u 3D, pogledaj pre i posle i spisak delova.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sajtservis.github.io/audi-a4-b6/og.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700&family=Archivo:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101113);--ink:light-dark(#111214,#f2f2f0);--mut:light-dark(#55585e,#a9acb2);--line:light-dark(#d9dadd,#303338);--red:light-dark(#c2132b,#ff5a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Arial,sans-serif;font-stretch:112%;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3.4vw,36px)}
+p{margin:10px 0 0;max-width:64ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+#hero{background:#c9ccd1;color:#111214;padding-bottom:0}
+#stage{position:relative;height:clamp(270px,50vw,540px);touch-action:pan-y}
+#stage canvas{display:block;width:100%;height:100%;cursor:grab}
+#msg{position:absolute;inset:auto 0 12px;text-align:center;font-size:14px;margin:0;max-width:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 22px}
+button{font:600 15px Archivo,Arial,sans-serif;min-height:44px;padding:0 16px;border:1px solid currentColor;background:none;color:inherit;border-radius:3px;cursor:pointer}
+button:hover{background:#111214;color:#fff}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pairs{display:grid;gap:40px;margin-top:24px}
+.cmp{position:relative;overflow:hidden;background:#222}.cmp img{display:block;width:100%;height:100%;object-fit:cover}
+.cmp .a{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp::after{content:"";position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1px;background:#fff}
+.cmp span{position:absolute;bottom:10px;padding:2px 9px;background:#111214;color:#fff;font-size:14px;z-index:1}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red)}
+.two{display:grid;gap:32px}@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.cmp:not([id])::after{display:none}.two{align-items:start}
+.sum{display:flex;flex-wrap:wrap;gap:8px 44px;margin:20px 0}.sum b{display:block;font-size:clamp(28px,4vw,42px);line-height:1.1;font-variant-numeric:tabular-nums}
+.sum .r{color:var(--red)}h3{margin:28px 0 4px;font-size:18px}
+.it{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;min-height:52px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.it input{width:22px;height:22px;accent-color:var(--red)}.it small{display:block;color:var(--mut);font-size:14px}.it b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.it:has(:checked) div{opacity:.55;text-decoration:line-through}
+ul{padding-left:20px;max-width:70ch}li{margin:6px 0}
+</style></head><body>
+<section id="hero" class="band"><div class="in"><h1>Audi A4 B6, bild do 2.500 €</h1><p>Prevuci prstom levo ili desno da okreneš auto.</p>
+<div id="stage"><p id="msg" role="status">Učitavam 3D model…</p></div>
+<div class="btns"><button id="vf">Spreda</button><button id="vs">Sa strane</button><button id="vr">Otpozadi</button><button id="zi">Bliže</button><button id="zo">Dalje</button></div></div></section>
+<section class="band" style="padding-bottom:0"><div class="in"><h2>Dogovoreni prednji kraj</h2><p>Običan branik sa lamelama, nov S-line donji spojler i saće samo u gornjoj maski.</p><img src="dogovoreno.jpg" alt="Crni Audi A4 B6 sa običnim branikom i S-line donjim spojlerom" style="display:block;width:100%;margin-top:20px"></div></section>
+<section class="band"><div class="in"><h2>Pre i posle</h2><p>Pomeraj klizač ispod slike spolja. Enterijer je prikazan sa dve slike, jer je ugao malo drugačiji.</p>
+<div class="pairs"><div class="two" id="ext"></div><div id="int" class="two one"></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Šta kupuješ i koliko košta</h2>
+<div class="sum"><div><b id="all"></b>najviše ukupno</div><div><b id="got"></b>kupljeno</div><div class="r"><b id="left"></b>ostalo</div></div>
+<div id="list"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Pre nego što kupiš</h2><ul>
+<li>Slike i 3D model je napravio AI prema fotografijama pravog auta. Pravi delovi mogu drugačije da izgledaju i naležu.</li>
+<li>Pre kupovine donjeg spojlera pitaj prodavca da li ide na običan branik. Ako ide samo na S-line, nemoj da ga uzimaš.</li>
+<li>Cene su iz oglasa od 28. decembra 2026. ili procene. Proveri da li je oglas još aktivan.</li>
+<li>Pitaj na tehničkom pregledu da li ti treba atest za spuštanje i felne.</li>
+<li>Stage 1 nije u ovom budžetu.</li></ul></div></section>
+<script>{
+const K='https://www.kupujemprodajem.com/',D='auto-delovi-i-alati/',S=K+'auto-oprema/styling-i-tuning/',E=K+D+'auto-delovi-enterijer/';
+const G=[['Prvo voda',[['voda','Odvodi i zaptivanje',100,'procena']]],
+['Stav',[['felne','Felne 18" 5x112 sa gumama',550,'oglas, Beograd',K+D+'auto-delovi-felne/bbs-5x112-r18/oglas/198441264'],['gew','Štelujuće vešanje',380,'44.800 din, proveri da li ide na B6','https://www.bktuning.rs/artikal/stelujuce-sportsko-ogibljenje-gewinde-audi-a4-b6---b7--2001-2008'],['ugr','Ugradnja i reglaža trapa',150,'procena']]],
+['Spolja',[['spl','S-line donji spojler',90,'10.500 din, nov',K+D+'auto-delovi-karoserija-i-limarija/audi-a4-b6-00-04god-spojler-na-prednjem-braniku-s-line/oglas/140997915'],['mas','Saće maska',65,'7.500 din',S+'rs-maska-audi-a4-b6/oglas/195000703'],['lip','Lip spojler za gepek',25,'oglas, Niš',S+'lip-spojler-rep-za-gepek-audi-a4-b6/oglas/44476884'],['dif','RS difuzor',180,'oglas, Niš',S+'difuzor-za-zadnji-branik-spojler-rs-s4-rs4-audi-a4-b6/oglas/79310861'],['pra','Nastavci pragova',150,'procena'],['far','Farbanje delova',350,'procena']]],
+['Enterijer',[['kas','Kaseta',50,'oglas, Šabac; možda je dovoljan set od 10 €',E+'kaseta-audi-a4-b6/oglas/195263747'],['cas','Držač čaše',25,'2.500 din, uporedi sa praznim mestom',E+'drzac-case-fioka-audi-a4-b6-audi-a4-b7-novo/oglas/193701213'],['vol','Obloga volana',15,'1.199 din',K+D+'auto-delovi-volani-i-upravljanje/audi-a4-b6-tipska-obloga-volana-perforirana-sivo-crna/oglas/122197804'],['ruc','Ručica i kožica, 6 brzina',60,'procena, cena na upit',E+'audi-a4-b6-s-line-kozica-menjaca-rucica-6-brzina-set-novo/oglas/188861808'],['pat','Gumene patosnice',30,'procena'],['pla','Plastike konzole',70,'procena, cena na upit',E+'audi-a4-b6-b7-plastike-enterijera/oglas/136950697'],['laj','Crne sjajne lajsne',60,'oglas, Beograd',E+'lajsne-enterijera-za-audi-a4-b6-b7-piano-black/oglas/198002342']]],
+['Rezerva',[['rez','Šolje, ramena, zarđali šrafovi',150,'potroši samo ako iskoči']]]];
+const $=i=>document.getElementById(i),eur=n=>n.toLocaleString('de-DE')+' €';let done={};
+try{done=JSON.parse(localStorage.getItem('audi-b6'))||{}}catch{}
+$('list').innerHTML=G.map(([t,r])=>`<h3>${t}</h3>`+r.map(([i,n,c,s,u])=>`<label class="it"><input type="checkbox" id="c-${i}" ${done[i]?'checked':''}><div>${n}<small>${s}${u?` · <a href="${u}" target="_blank" rel="noopener">otvori oglas</a>`:''}</small></div><b>${eur(c)}</b></label>`).join('')).join('');
+const calc=()=>{let a=0,g=0;for(const[,r]of G)for(const x of r){a+=x[2];if($('c-'+x[0]).checked)g+=x[2]}$('all').textContent=eur(a);$('got').textContent=eur(g);$('left').textContent=eur(a-g)};
+$('list').addEventListener('change',e=>{done[e.target.id.slice(2)]=e.target.checked;try{localStorage.setItem('audi-b6',JSON.stringify(done))}catch{}calc()});calc();
+const cmp=(id,n,ar)=>`<div><div class="cmp" id="p-${id}" style="aspect-ratio:${ar}"><img src="${id}-posle.jpg" alt="${n}, posle"><img class="a" src="${id}-pre.jpg" alt="${n}, pre"><span style="left:10px">Pre</span><span style="right:10px">Posle</span></div><input type="range" id="r-${id}" min="0" max="100" value="50" aria-label="${n}: pre i posle"></div>`;
+$('ext').innerHTML=cmp('spreda','Spreda','1')+cmp('otpozadi','Otpozadi','1');$('int').innerHTML=['pre','posle'].map(t=>`<div class="cmp"><img src="enterijer-${t}.jpg" alt="Enterijer, ${t}"><span style="left:10px">${t==='pre'?'Pre':'Posle'}</span></div>`).join('');
+document.addEventListener('input',e=>{if(e.target.type==='range')$('p-'+e.target.id.slice(2)).style.setProperty('--x',e.target.value+'%')});
+}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module">
+const msg=document.getElementById('msg'),st=document.getElementById('stage');
+try{
+self.createImageBitmap=undefined;
+const T=await import('three'),{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js'),{RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const res=await fetch('audi.glb');if(!res.ok)throw Error('model '+res.status);
+const rd=res.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;msg.textContent='Učitavam 3D model… '+(n/1e6).toFixed(1)+' MB'}
+const buf=await new Blob(ch).arrayBuffer(),g=await new GLTFLoader().parseAsync(buf,'');
+const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;st.prepend(R.domElement);
+const s=new T.Scene();s.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const L=new T.DirectionalLight(0xffffff,.5);L.position.set(3,6,4);s.add(L);
+const m=g.scene,b=new T.Box3().setFromObject(m),c=b.getCenter(new T.Vector3()),z=b.getSize(new T.Vector3()),k=4/Math.max(z.x,z.z);
+m.scale.setScalar(k);m.position.set(-c.x*k,-b.min.y*k,-c.z*k);s.add(m);m.traverse(e=>{const a=e.material;if(a){a.envMapIntensity=.6;a.metalness=.9;a.normalScale?.set(.5,.5)}});
+const cv=document.createElement('canvas');cv.width=cv.height=256;const x=cv.getContext('2d'),q=x.createRadialGradient(128,128,20,128,128,128);q.addColorStop(0,'rgba(0,0,0,.6)');q.addColorStop(.6,'rgba(0,0,0,.35)');q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.fillRect(0,0,256,256);
+const sh=new T.Mesh(new T.PlaneGeometry(z.x*k*1.25,z.z*k*1.25),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-.005;s.add(sh);
+const cam=new T.PerspectiveCamera(30,1,.1,60),o=new OrbitControls(cam,R.domElement);o.target.set(0,z.y*k*.45,0);o.enablePan=false;o.enableZoom=false;o.minPolarAngle=.7;o.maxPolarAngle=1.52;R.domElement.style.touchAction='pan-y';
+const draw=()=>R.render(s,cam);let d=6;const FRONT=Math.PI/2;
+const view=a=>{const w=FRONT+a;cam.position.set(Math.sin(w)*d,1.6*d/8+.3,Math.cos(w)*d);o.update();draw()};
+const zoom=f=>{const v=cam.position.clone().sub(o.target),l=T.MathUtils.clamp(v.length()*f,3.6,12);cam.position.copy(o.target).add(v.setLength(l));o.update();draw()};
+o.addEventListener('change',draw);
+const size=()=>{const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()};
+size();d=cam.aspect<1.35?7.4:cam.aspect<1.7?6:5;view(.65);const ro=new ResizeObserver(size);ro.observe(st);
+const on=(i,f)=>document.getElementById(i).onclick=f;on('vf',()=>view(.65));on('vs',()=>view(Math.PI/2));on('vr',()=>view(Math.PI-.65));on('zi',()=>zoom(.85));on('zo',()=>zoom(1.18));
+msg.remove();window.ok=1;
+}catch(e){console.error(e);msg.textContent='3D model ne može da se prikaže ovde. Slike ispod pokazuju isti izgled.'}
+</script></body></html>
